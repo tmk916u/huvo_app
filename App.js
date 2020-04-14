@@ -6,7 +6,8 @@ import {
   createSwitchNavigator,
   createStackNavigator
 } from 'react-navigation';
-
+import { Provider } from 'react-redux'; // ←追記部分
+import store from './store'; // ←追記部分
 import WelcomeScreen from './screens/WelcomeScreen';
 import HomeScreen from './screens/HomeScreen';
 import DetailScreen from './screens/DetailScreen';
@@ -158,10 +159,12 @@ export default class App extends React.Component {
 
     // `NavigatorTab`を描画
     return (
-      <View style={styles.container}>
-        <StatusBar barStyle="light-content" />
-        <NavigatorTab />
-      </View>
+      <Provider store={store}>
+        <View style={styles.container}>
+          <StatusBar barStyle="light-content" />
+          <NavigatorTab />
+        </View>
+      </Provider> // ←追記部分
     );
   }
 }
